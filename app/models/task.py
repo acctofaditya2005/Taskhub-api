@@ -4,7 +4,7 @@ Task model. Each task is owned by exactly one user.
 
 import enum
 
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum, func
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum, func, NotARealFunction
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
