@@ -66,3 +66,18 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t agentic-dev-platform:ci .
+
+      - name: Start stack with docker compose
+        run: |
+          export SECRET_KEY=ci-test-secret-key
+          docker compose up -d
+          sleep 5
+          docker compose ps
+
+      - name: Verify app is reachable
+        run: |
+          curl --fail --retry 5 --retry-delay 3 http://localhost:8000/health
+
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
