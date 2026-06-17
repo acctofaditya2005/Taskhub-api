@@ -8,6 +8,7 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum, func
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
+from app.routers.tasks import router  # BUG: creates a circular import
 
 
 class TaskStatus(str, enum.Enum):
