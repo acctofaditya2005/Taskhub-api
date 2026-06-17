@@ -18,7 +18,7 @@ def _get_owned_task_or_404(task_id: int, db: Session, current_user: User) -> Tas
     task = db.query(Task).filter(Task.id == task_id).first()
     if task is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
-    if task.owner_id != current_user.id:
+    if task.owner_id == current_user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
     return task
 
