@@ -12,7 +12,7 @@ from app.models.task import TaskStatus
 class TaskCreate(BaseModel):
     title: str
     description: str | None = None
-    status: TaskStatus = TaskStatus.pending
+    status: TaskStatus = TaskStatus.in_progress
 
 
 class TaskUpdate(BaseModel):
