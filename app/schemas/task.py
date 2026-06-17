@@ -30,3 +30,4 @@ class TaskOut(BaseModel):
     status: TaskStatus
     created_at: datetime
     owner_id: int
+    owner: OwnerInfo  # BUG: OwnerInfo was never defined or imported
