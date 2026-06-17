@@ -50,7 +50,28 @@ jobs:
           pip install ruff
           ruff check app tests
 
-      - name: Run database migrations
+      - name: Run baseline migration
+        run: alembic upgrade e9ca1b5190ed
+
+      - name: Seed existing data (simulates a real, already-populated database)
+        run: |
+          python3 -c "
+          from app.db.base import SessionLocal
+          from app.models.user import User
+          from app.models.task import Task
+          from app.core.security import hash_password
+
+          db = SessionLocal()
+          u = User(email='seed@example.com', hashed_password=hash_password('secret123'))
+          db.add(u)
+          db.commit()
+          db.refresh(u)
+          db.add_all([Task(title='Existing task 1', owner_id=u.id), Task(title='Existing task 2', owner_id=u.id)])
+          db.commit()
+          db.close()
+          "
+
+      - name: Run remaining migrations
         run: alembic upgrade head
 
       - name: Run tests
